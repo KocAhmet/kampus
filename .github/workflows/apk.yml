@@ -1,0 +1,35 @@
+name: APK oluştur
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Android platform dosyaları
+        run: flutter create --platforms=android --project-name kampus_rehberi --org com.kampusrehberi .
+
+      - name: İzinleri içeren manifest
+        run: cp android_ayarlari/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+
+      - run: flutter pub get
+      - run: flutter test
+      - run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kampus-rehberi-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
