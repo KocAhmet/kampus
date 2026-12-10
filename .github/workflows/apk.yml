@@ -22,8 +22,30 @@ jobs:
       - name: Android platform dosyaları
         run: flutter create --platforms=android --project-name kampus_rehberi --org com.kampusrehberi .
 
-      - name: İzinleri içeren manifest
-        run: cp android_ayarlari/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+      - name: Izinleri ekle
+        run: |
+          python3 - <<'EOF'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          izinler = (
+              '<uses-permission android:name="android.permission.RECORD_AUDIO" />\n'
+              '    <uses-permission android:name="android.permission.INTERNET" />\n'
+              '    <uses-permission android:name="android.permission.VIBRATE" />\n'
+              '    <application'
+          )
+          s = s.replace('<application', izinler, 1)
+          niyetler = (
+              '<intent><action android:name="android.speech.RecognitionService" /></intent>\n'
+              '        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>\n'
+          )
+          if '<queries>' in s:
+              s = s.replace('<queries>', '<queries>\n        ' + niyetler, 1)
+          else:
+              s = s.replace('</manifest>', '<queries>\n' + niyetler + '</queries>\n</manifest>', 1)
+          s = s.replace('android:label="kampus_rehberi"', 'android:label="Kampüs Rehberi"')
+          open(p, 'w', encoding='utf-8').write(s)
+          print(s)
+          EOF
 
       - run: flutter pub get
       - run: flutter test
