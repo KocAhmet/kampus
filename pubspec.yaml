@@ -1,0 +1,27 @@
+name: kampus_rehberi
+description: Görme engelli öğrenciler için sesli, çevrimdışı kampüs içi yönlendirme uygulaması.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_tts: ^4.2.0          # Sesli konuşma (metinden sese)
+  speech_to_text: ^7.0.0       # Sesli komut (sesten metne)
+  sensors_plus: ^6.1.0         # İvmeölçer + manyetometre (adım sayma, pusula)
+  shared_preferences: ^2.3.0   # Ayarlar
+  path_provider: ^2.1.4        # Haritayı telefona kaydetmek için
+  wakelock_plus: ^1.2.8        # Yönlendirme sırasında ekran kapanmasın
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/maps/
