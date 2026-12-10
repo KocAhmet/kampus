@@ -1,0 +1,162 @@
+{
+  "format": "kampus-rehberi",
+  "version": 1,
+  "name": "Örnek Fakülte (deneme haritası)",
+  "nodes": [
+    {
+      "id": "giris",
+      "name": "Ana Giriş",
+      "type": "entrance",
+      "aliases": [
+        "giriş",
+        "kapı",
+        "ana kapı"
+      ],
+      "hint": "Otomatik kapı. Girince sağ tarafta turnike var."
+    },
+    {
+      "id": "danisma",
+      "name": "Danışma",
+      "type": "office",
+      "aliases": [
+        "danışma masası",
+        "güvenlik"
+      ],
+      "hint": "Masa sol tarafta."
+    },
+    {
+      "id": "kavsak1",
+      "name": "Dönüş 1",
+      "type": "waypoint",
+      "aliases": [],
+      "hint": ""
+    },
+    {
+      "id": "z01",
+      "name": "Z-01 Dersliği",
+      "type": "room",
+      "aliases": [
+        "z bir",
+        "z01"
+      ],
+      "hint": "Kapı sağ tarafta."
+    },
+    {
+      "id": "z02",
+      "name": "Z-02 Dersliği",
+      "type": "room",
+      "aliases": [
+        "z iki",
+        "z02"
+      ],
+      "hint": "Kapı sağ tarafta."
+    },
+    {
+      "id": "z03",
+      "name": "Z-03 Bilgisayar Laboratuvarı",
+      "type": "room",
+      "aliases": [
+        "bilgisayar lab",
+        "laboratuvar",
+        "z üç"
+      ],
+      "hint": "Çift kanatlı kapı."
+    },
+    {
+      "id": "wc",
+      "name": "Tuvalet",
+      "type": "wc",
+      "aliases": [
+        "lavabo",
+        "wc"
+      ],
+      "hint": "Koridorun sonunda, sol tarafta."
+    },
+    {
+      "id": "merdiven",
+      "name": "Merdiven",
+      "type": "stairs",
+      "aliases": [
+        "merdivenler",
+        "üst kat"
+      ],
+      "hint": "Tırabzan sağ tarafta. 12 basamak."
+    },
+    {
+      "id": "asansor",
+      "name": "Asansör",
+      "type": "elevator",
+      "aliases": [
+        "asansör"
+      ],
+      "hint": "Çağırma düğmesi kapının sağında, sesli uyarılı."
+    },
+    {
+      "id": "kantin",
+      "name": "Kantin",
+      "type": "cafe",
+      "aliases": [
+        "kafeterya",
+        "yemekhane",
+        "çay ocağı"
+      ],
+      "hint": "Giriş kapısı tek kanatlı, itmeli."
+    }
+  ],
+  "edges": [
+    {
+      "from": "giris",
+      "to": "danisma",
+      "meters": 8.0,
+      "heading": 0.0
+    },
+    {
+      "from": "danisma",
+      "to": "kavsak1",
+      "meters": 10.0,
+      "heading": 0.0
+    },
+    {
+      "from": "kavsak1",
+      "to": "z01",
+      "meters": 6.0,
+      "heading": 90.0
+    },
+    {
+      "from": "z01",
+      "to": "z02",
+      "meters": 6.0,
+      "heading": 90.0
+    },
+    {
+      "from": "z02",
+      "to": "z03",
+      "meters": 6.0,
+      "heading": 90.0
+    },
+    {
+      "from": "z03",
+      "to": "wc",
+      "meters": 5.0,
+      "heading": 90.0
+    },
+    {
+      "from": "kavsak1",
+      "to": "merdiven",
+      "meters": 5.0,
+      "heading": 270.0
+    },
+    {
+      "from": "merdiven",
+      "to": "asansor",
+      "meters": 4.0,
+      "heading": 270.0
+    },
+    {
+      "from": "kavsak1",
+      "to": "kantin",
+      "meters": 12.0,
+      "heading": 0.0
+    }
+  ]
+}
